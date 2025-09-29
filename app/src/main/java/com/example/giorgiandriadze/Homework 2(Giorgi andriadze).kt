@@ -1,8 +1,9 @@
-package com.example.giorgiandriadze
+﻿package com.example.giorgiandriadze
 
 import kotlin.random.Random
 
 fun main() {
+
     //   Restart program:
     var restartProgram = true
 

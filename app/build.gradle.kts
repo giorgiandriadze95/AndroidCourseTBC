@@ -4,6 +4,8 @@ plugins {
 }
 
 android {
+
+
     namespace = "com.example.giorgiandriadze"
     compileSdk = 36
 
