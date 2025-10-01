@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Homework 4(Giorgi Andriadze)</string>
+    <string name="button1">button1</string>
+    <string name="button2">button2</string>
+    <string name="profile_info">Profile Info</string>
+    <string name="enter_email">Enter Email:</string>
+    <string name="enter_username">Enter Username:</string>
+    <string name="enter_first_name">Enter First Name:</string>
+    <string name="enter_last_name">Enter Last Name:</string>
+    <string name="enter_your_age">Enter Your Age:</string>
+    <string name="save">Save</string>
+    <string name="clear">CLEAR</string>
+</resources>
