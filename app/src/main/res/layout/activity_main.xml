@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+    
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center" >
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="298dp"
+            android:layout_marginHorizontal="100dp"
+            android:src="@drawable/logo" />
+
+    </FrameLayout>
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingBottom="32dp">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvPawel1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:text="@string/pawel"
+            android:textFontWeight="700"
+            android:fontFamily="@font/roboto_variablefont"
+            android:textColor="@color/black_button"
+            android:textSize="13sp"
+            android:layout_marginBottom="4dp"
+            android:layout_marginStart="52dp"/>
+        
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvPawel2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:text="@string/pawel_1"
+            android:textFontWeight="400"
+            android:textSize="11sp"
+            android:textColor="@color/black_button"
+            android:fontFamily="@font/roboto_variablefont"
+            android:layout_marginBottom="20dp"
+            android:layout_marginStart="52dp"/>
+
+
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginHorizontal="24dp"
+            android:weightSum="2">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLogin"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:background="@drawable/log_in_button_shape"
+                android:text="@string/log_in"
+                android:textColor="@color/black_button"
+                android:fontFamily="@font/roboto_variablefont"
+                android:textSize="13sp"
+                android:textFontWeight="900"
+                android:layout_marginEnd="8dp"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnRegister"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:background="@drawable/register_button_shape"
+                android:text="@string/register"
+                android:textColor="@color/white"
+                android:fontFamily="@font/roboto_variablefont"
+                android:textSize="13sp"
+                android:textFontWeight="900"
+                android:layout_marginEnd="8dp"/>
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <View
+            android:id="@+id/linearShape"
+            android:layout_width="135dp"
+            android:layout_height="5dp"
+            android:layout_marginTop="32dp"
+            android:background="@drawable/indicator_bar" />
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+    
+    
+</androidx.appcompat.widget.LinearLayoutCompat>

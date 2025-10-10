@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/Log_in"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:orientation="vertical"
+    android:padding="24dp"
+    >
+
+
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivBack"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="start"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="60dp"
+        android:src="@drawable/ic_back" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvLogIn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="33dp"
+        android:text="@string/log_in_final"
+        android:textSize="36sp"
+        android:textFontWeight="400"
+        android:fontFamily="@font/comfortaa_variablefont"
+        android:textColor="@color/black_button"
+        android:textStyle="bold" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etEmail"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="@drawable/edit_text_shape"
+        android:layout_gravity="start"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="32dp"
+        android:hint="@string/jane_example_com"
+        android:inputType="textEmailAddress"
+        android:textColor="@color/black_button"
+        android:textColorHint="@color/black_button"
+        android:fontFamily="@font/roboto_variablefont"
+        android:textSize="15sp"
+        android:paddingStart="17dp" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="@drawable/edit_text_shape"
+        android:layout_gravity="start"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
+        android:inputType="textPassword"
+        android:text="@string/password"
+        android:textColor="@color/black_button"
+        android:textColorHint="@color/black_button"
+        android:fontFamily="@font/roboto_variablefont"
+        android:textSize="15sp"
+        android:paddingStart="17dp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnLogin"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_gravity="start"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/log_in"
+        android:fontFamily="@font/roboto_variablefont"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:textSize="13sp"
+        android:textFontWeight="900"
+        android:background="@drawable/register_button_shape" />
+
+    <View
+        android:id="@+id/linearShape"
+        android:layout_width="135dp"
+        android:layout_height="5dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="255dp"
+        android:background="@drawable/indicator_bar" />
+
+
+</androidx.appcompat.widget.LinearLayoutCompat>
