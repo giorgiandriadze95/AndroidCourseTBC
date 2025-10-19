@@ -1,10 +1,7 @@
 package com.example.homework8giorgiandriadze
 
-import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -16,27 +13,6 @@ class UserFormActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val userList = mutableListOf<UserData>()
     private var deletedCount = 0
-
-    companion object {
-        const val USER_KEY = "user_key"
-        const val ACTION_KEY = "action_key"
-    }
-
-    private val userResultLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        when (result.resultCode) {
-            Activity.RESULT_OK -> {
-                val newUser = result.data?.getParcelableExtra<UserData>(USER_KEY)
-                newUser?.let { handleUserAddOrUpdate(it) }
-            }
-
-            Activity.RESULT_FIRST_USER -> {
-                val deletedUser = result.data?.getParcelableExtra<UserData>(USER_KEY)
-                deletedUser?.let { handleUserRemove(it) }
-            }
-        }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,6 +26,21 @@ class UserFormActivity : AppCompatActivity() {
             insets
         }
 
+        supportFragmentManager.setFragmentResultListener("user_result", this) { _, bundle ->
+            val user = bundle.getParcelable<UserData>(UserFormFragment.USER_KEY)
+            val action = bundle.getSerializable(UserFormFragment.ACTION_KEY) as? UserAction
+            if (user != null && action != null) {
+                handleUserAddOrUpdate(user)
+            }
+        }
+
+        supportFragmentManager.setFragmentResultListener("user_remove", this) { _, bundle ->
+            val user = bundle.getParcelable<UserData>(UserFormFragment.USER_KEY)
+            if (user != null) {
+                handleUserRemove(user)
+            }
+        }
+
         setup()
     }
 
@@ -60,10 +51,11 @@ class UserFormActivity : AppCompatActivity() {
     }
 
     private fun openAddUserScreen() {
-        val intent = Intent(this, AddUserActivity::class.java).apply {
-            putExtra(ACTION_KEY, UserAction.ADD)
-        }
-        userResultLauncher.launch(intent)
+        val fragment = UserFormFragment.newInstance(UserAction.ADD)
+        supportFragmentManager.beginTransaction()
+            .replace(android.R.id.content, fragment)
+            .addToBackStack(null)
+            .commit()
     }
 
     private fun handleUpdateClick() {
@@ -73,26 +65,25 @@ class UserFormActivity : AppCompatActivity() {
         }
 
         val randomUser = userList[Random.nextInt(userList.size)]
+        val fragment = UserFormFragment.newInstance(UserAction.UPDATE, randomUser)
 
-        val intent = Intent(this, AddUserActivity::class.java).apply {
-            putExtra(ACTION_KEY, UserAction.UPDATE)
-            putExtra(USER_KEY, randomUser)
-        }
-        userResultLauncher.launch(intent)
+        supportFragmentManager.beginTransaction()
+            .replace(android.R.id.content, fragment)
+            .addToBackStack(null)
+            .commit()
     }
 
     private fun handleUserAddOrUpdate(user: UserData) {
         val existingIndex = userList.indexOfFirst { it.email == user.email }
 
         if (existingIndex != -1) {
-            // update
             userList[existingIndex] = user
             binding.root.showSnackbar(getString(R.string.user_updated_successfully))
         } else {
-            // add
             userList.add(user)
             binding.root.showSnackbar(getString(R.string.user_added_successfully))
         }
+
         updateUserCounters()
     }
 
@@ -105,6 +96,7 @@ class UserFormActivity : AppCompatActivity() {
         } else {
             binding.root.showSnackbar(getString(R.string.user_does_not_exist), true)
         }
+
         updateUserCounters()
     }
 
@@ -118,9 +110,12 @@ class UserFormActivity : AppCompatActivity() {
             binding.root.showSnackbar(getString(R.string.user_does_not_exist), true)
             return
         }
+
         val removed = userList.removeAt(userList.size - 1)
         deletedCount++
-        binding.root.showSnackbar("${removed.firstname} ${removed.lastname} ${getString(R.string.user_deleted_successfully)}")
+        binding.root.showSnackbar(
+            "${removed.firstname} ${removed.lastname} ${getString(R.string.user_deleted_successfully)}"
+        )
         updateUserCounters()
     }
 }
