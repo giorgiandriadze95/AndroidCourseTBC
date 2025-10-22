@@ -5,29 +5,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import com.example.homework8giorgiandriadze.databinding.FragmentUserFormBinding
 
 class UserFormFragment : Fragment() {
+
     private var _binding: FragmentUserFormBinding? = null
     private val binding get() = _binding!!
 
-    private var currentAction: UserAction = UserAction.ADD
-    private var existingUser: UserData? = null
-
-    companion object {
-        const val USER_KEY = "user_key"
-        const val ACTION_KEY = "action_key"
-
-        fun newInstance(action: UserAction, user: UserData? = null): UserFormFragment {
-            val fragment = UserFormFragment()
-            val args = Bundle().apply {
-                putSerializable(ACTION_KEY, action)
-                putParcelable(USER_KEY, user)
-            }
-            fragment.arguments = args
-            return fragment
-        }
-    }
+    private val args: UserFormFragmentArgs by navArgs()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -38,18 +25,18 @@ class UserFormFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        setup()
+        setupForm()
     }
 
-    private fun setup() = with(binding) {
-        currentAction = arguments?.getSerializable(ACTION_KEY) as? UserAction ?: UserAction.ADD
-        existingUser = arguments?.getParcelable(USER_KEY)
+    private fun setupForm() = with(binding) {
+        val actionType = args.action
+        val existingUser = args.user
 
-        if (currentAction == UserAction.UPDATE && existingUser != null) {
-            etFirstname.setText(existingUser!!.firstname)
-            etLastname.setText(existingUser!!.lastname)
-            etAge.setText(existingUser!!.age.toString())
-            etEmail.setText(existingUser!!.email)
+        if (actionType == UserAction.UPDATE && existingUser != null) {
+            etFirstname.setText(existingUser.firstname)
+            etLastname.setText(existingUser.lastname)
+            etAge.setText(existingUser.age.toString())
+            etEmail.setText(existingUser.email)
             etEmail.isEnabled = false
             btnAction.text = getString(R.string.update_user)
             btnRemove.visibility = View.VISIBLE
@@ -73,18 +60,13 @@ class UserFormFragment : Fragment() {
 
             val user = UserData(firstname, lastname, age, email)
 
-            parentFragmentManager.setFragmentResult(
-                "user_result", Bundle().apply {
-                    putParcelable(USER_KEY, user)
-                    putSerializable(ACTION_KEY, currentAction)
-                })
-            parentFragmentManager.popBackStack()
+            findNavController().previousBackStackEntry?.savedStateHandle?.set("user_data", user)
+            findNavController().popBackStack()
         }
 
         btnRemove.setOnClickListener {
-            parentFragmentManager.setFragmentResult(
-                "user_remove", Bundle().apply { putParcelable(USER_KEY, existingUser) })
-            parentFragmentManager.popBackStack()
+            findNavController().previousBackStackEntry?.savedStateHandle?.set("user_remove", existingUser)
+            findNavController().popBackStack()
         }
     }
 
