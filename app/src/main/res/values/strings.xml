@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Homework 13(Giorgi Andriadze)</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="back_button_description">უკან დაბრუნება</string>
+    <string name="delivery_address">Delivery address</string>
+    <string name="add_new_address">Add new address</string>
+    <string name="address_type_icon">Address type icon</string>
+    <string name="send_to">SEND TO</string>
+    <string name="my_office">My Office</string>
+    <string name="sbi_building_street_3_software_park">SBI Building, street 3, Software Park</string>
+    <string name="edit">Edit</string>
+    <string name="edit_address">Edit Address</string>
+    <string name="back_button">go to back</string>
+    <string name="office_home">მისამართის ტიპი (Office/Home)</string>
+    <string name="full_address">სრული მისამართი</string>
+    <string name="save_changes">Save changes</string>
+
+</resources>

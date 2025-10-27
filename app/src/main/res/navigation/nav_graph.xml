@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+
+    app:startDestination="@id/nav_delivery_address_list">
+
+
+    <fragment
+        android:id="@+id/nav_delivery_address_list"
+
+        android:name="com.example.homework13giorgiandriadze.ui.deliveryaddress.DeliveryAddressListFragment"
+
+        android:label="DeliveryAddressList"
+        tools:layout="@layout/fragment_delivery_address_list">
+
+        <action
+            android:id="@+id/action_to_nav_add_edit_address_fragment"
+            app:destination="@id/nav_add_edit_address" />
+
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/nav_add_edit_address"
+
+        android:name="com.example.homework13giorgiandriadze.ui.deliveryaddress.AddEditAddressFragment"
+
+        android:label="AddEditAddress"
+        tools:layout="@layout/fragment_add_edit_address">
+
+        <argument
+            android:name="addressId"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="@null" />
+
+    </fragment>
+
+</navigation>

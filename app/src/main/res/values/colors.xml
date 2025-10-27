@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="delivery_address">#121420</color>
+    <color name="add_new_address_shape">#343434</color>
+    <color name="address_info_shape">#F4F4F4</color>
+    <color name="send_to">#23262F</color>
+    <color name="address_text">#6E7280</color>
+    <color name="edit">#C00000</color>
+</resources>
