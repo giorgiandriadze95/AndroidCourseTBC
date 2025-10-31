@@ -1,4 +1,4 @@
-package com.example.a2810training.common
+package com.example.homework14.common
 
 import android.os.Bundle
 import android.view.LayoutInflater
