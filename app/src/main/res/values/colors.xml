@@ -3,4 +3,8 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="red">#FF0000</color>
+    <color name="ic_back">#1E3354</color>
+    <color name="grey">#A9A9A9</color>
+    <color name="message">#F4F5F6</color>
+    <color name="message_hint">#B1B5C3</color>
 </resources>

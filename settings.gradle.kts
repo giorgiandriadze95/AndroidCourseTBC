@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "28.10 Training"
+rootProject.name = "Homework 16(Giorgi Andriadze("
 include(":app")
  
