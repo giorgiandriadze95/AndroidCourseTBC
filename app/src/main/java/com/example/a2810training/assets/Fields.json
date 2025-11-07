@@ -1,0 +1,69 @@
+[
+  [
+    {
+      "id": 1,
+      "hint": "UserName",
+      "type": "input",
+      "keyboard": "text",
+      "required": false,
+      "isActive": true,
+      "icon": "https://jemala.png"
+    },
+    {
+      "id": 2,
+      "hint": "Email",
+      "type": "input",
+      "keyboard": "text",
+      "required": true,
+      "isActive": true,
+      "icon": "https://jemala.png"
+    },
+    {
+      "id": 3,
+      "hint": "Phone",
+      "type": "input",
+      "keyboard": "number",
+      "required": true,
+      "isActive": true,
+      "icon": "https://jemala.png"
+    }
+  ],
+  [
+    {
+      "id": 4,
+      "hint": "FullName",
+      "type": "input",
+      "keyboard": "text",
+      "required": true,
+      "isActive": true,
+      "icon": "https://jemala.png"
+    },
+    {
+      "id": 14,
+      "hint": "Jemali",
+      "type": "input",
+      "keyboard": "text",
+      "required": false,
+      "isActive": true,
+      "icon": "https://jemala.png"
+    },
+    {
+      "id": 89,
+      "hint": "Birthday",
+      "type": "chooser",
+      "required": false,
+      "isActive": true,
+      "icon": "https://jemala.png",
+      "options": ["2000", "2001", "2002", "2003"]
+    },
+    {
+      "id": 898,
+      "hint": "Gender",
+      "type": "chooser",
+      "required": false,
+      "isActive": true,
+      "icon": "https://jemala.png",
+      "options": ["Male", "Female", "Other"]
+    }
+  ]
+]
