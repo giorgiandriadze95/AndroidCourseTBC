@@ -9,7 +9,7 @@ import androidx.viewbinding.ViewBinding
 
 abstract class BaseFragment<VB : ViewBinding>(private val inflate: (LayoutInflater, ViewGroup?, Boolean) -> VB) :
     Fragment() {
-    private var _binding: VB? = null
+    var _binding: VB? = null
     protected val binding get() = _binding!!
 
     override fun onCreateView(

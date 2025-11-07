@@ -11,4 +11,11 @@
     <string name="hi_i_have_a_question_about_my_order">Hi! I have a question about my order</string>
     <string name="today_7_02pm">Today, 7:02pm</string>
     <string name="hello_can_i_help_you">Hello! Can I help you?</string>
+    <string name="register">Register</string>
+    <string name="username">Username</string>
+    <string name="gender">Gender</string>
+    <string name="select">Select</string>
+    <string name="select_value">Select value</string>
+    <string name="e_auth">E AUTH</string>
+    <string name="Register">Register →</string>
 </resources>

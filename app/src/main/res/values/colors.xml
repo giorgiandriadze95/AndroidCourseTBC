@@ -7,4 +7,6 @@
     <color name="grey">#A9A9A9</color>
     <color name="message">#F4F5F6</color>
     <color name="message_hint">#B1B5C3</color>
+    <color name="light_grey">#D3D3D3</color>
+    <color name="register">#3A6BFF</color>
 </resources>
