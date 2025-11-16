@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".presentation.screen.payment.PaymentFragment">
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="30dp"
+        android:layout_marginTop="51dp"
+        android:background="@drawable/shape_back"
+        android:contentDescription="@string/back_button"
+        android:src="@drawable/ic_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvPayment"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="75dp"
+        android:layout_marginTop="55dp"
+        android:fontFamily="@font/ptsans_bold"
+        android:text="@string/payment"
+        android:textColor="@color/payment"
+        android:textSize="28sp"
+        app:layout_constraintStart_toEndOf="@+id/btnBack"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvCardManagement"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="30dp"
+        android:layout_marginTop="46dp"
+        android:fontFamily="@font/ptsans_bold"
+        android:text="@string/card_management"
+        android:textColor="@color/payment"
+        android:textSize="22sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnBack" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/tvAddNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="138dp"
+        android:layout_marginEnd="30dp"
+        android:background="@color/transparent"
+        android:fontFamily="@font/ptsans_bold"
+        android:text="@string/add_new"
+        android:textColor="@color/add_new"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/vpCards"
+        android:layout_width="0dp"
+        android:layout_height="191dp"
+        android:layout_marginTop="41dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingHorizontal="40dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvCardManagement" />
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tvCheckOut"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="30dp"
+        android:layout_marginTop="58dp"
+        android:fontFamily="@font/ptsans_regular"
+        android:text="@string/or_check_out_with"
+        android:textColor="@color/check_out"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/vpCards" />
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/btnPaypal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="57dp"
+        android:layout_marginEnd="11dp"
+        android:background="@color/transparent"
+        android:contentDescription="@string/paypal"
+        android:src="@drawable/ic_paypal"
+        app:layout_constraintEnd_toStartOf="@+id/btnVisa"
+        app:layout_constraintHorizontal_chainStyle="packed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvCheckOut" />
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/btnVisa"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="11dp"
+        android:background="@color/transparent"
+        android:contentDescription="@string/visa"
+        android:src="@drawable/ic_visa"
+        app:layout_constraintBottom_toBottomOf="@+id/btnPaypal"
+        app:layout_constraintEnd_toStartOf="@+id/btnMasterCard"
+        app:layout_constraintStart_toEndOf="@+id/btnPaypal"
+        app:layout_constraintTop_toTopOf="@+id/btnPaypal" />
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/btnMasterCard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="11dp"
+        android:background="@color/transparent"
+        android:contentDescription="@string/mastercard"
+        android:src="@drawable/ic_mastercard"
+        app:layout_constraintBottom_toBottomOf="@+id/btnPaypal"
+        app:layout_constraintEnd_toStartOf="@+id/btnAliPay"
+        app:layout_constraintStart_toEndOf="@+id/btnVisa"
+        app:layout_constraintTop_toTopOf="@+id/btnPaypal" />
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/btnAliPay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="11dp"
+        android:background="@color/transparent"
+        android:contentDescription="@string/alipay"
+        android:src="@drawable/ic_alipay"
+        app:layout_constraintBottom_toBottomOf="@+id/btnPaypal"
+        app:layout_constraintEnd_toStartOf="@+id/btnAmex"
+        app:layout_constraintStart_toEndOf="@+id/btnMasterCard"
+        app:layout_constraintTop_toTopOf="@+id/btnPaypal" />
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/btnAmex"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@color/transparent"
+        android:contentDescription="@string/amex"
+        android:src="@drawable/ic_amex"
+        app:layout_constraintBottom_toBottomOf="@+id/btnPaypal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/btnAliPay"
+        app:layout_constraintTop_toTopOf="@+id/btnPaypal" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

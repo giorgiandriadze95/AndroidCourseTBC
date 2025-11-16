@@ -2,14 +2,33 @@
     <string name="app_name">28.10 Training</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="welcome">Welcome</string>
-    <string name="login">Login</string>
-    <string name="register">Register</string>
-    <string name="register_lowercase">Register</string>
-    <string name="logn">Login</string>
-    <string name="email">Email</string>
-    <string name="username">Username</string>
-    <string name="password">Password</string>
-    <string name="log_out">Log Out</string>
-    <string name="loading">Loading...</string>
+    <string name="back_button">back_button</string>
+    <string name="payment">Payment</string>
+    <string name="card_management">Card Management</string>
+    <string name="add_new">Add new+</string>
+    <string name="or_check_out_with">or check out with</string>
+    <string name="mastercard">mastercard</string>
+    <string name="paypal">paypal</string>
+    <string name="visa">visa</string>
+    <string name="alipay">alipay</string>
+    <string name="amex">amex</string>
+    <string name="add_new_card">Add new card</string>
+    <string name="Mastercard">Mastercard</string>
+    <string name="Visa">Visa</string>
+    <string name="cardholder_name">Cardholder Name</string>
+    <string name="sunie_pham">Sunie Pham</string>
+    <string name="card_number">Card Number</string>
+    <string name="_5412363272837284">5412363272837284</string>
+    <string name="expires">Expires</string>
+    <string name="_03_23">03/23</string>
+    <string name="cvv">CVV</string>
+    <string name="_999">999</string>
+    <string name="add_card">Add card</string>
+    <string name="valid_thru">VALID THRU</string>
+    <string name="no">No</string>
+    <string name="yes">Yes</string>
+    <string name="are_you_sure_to_delete">ნამდვილად გსურთ არჩეული ბარათის წაშლა?</string>
+    <string name="_4364_1345_8932_8378">4364 1345 8932 8378</string>
+    <string name="_06_24">06/24</string>
+
 </resources>

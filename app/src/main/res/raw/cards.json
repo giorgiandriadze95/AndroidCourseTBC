@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "type": "VISA",
+    "cardNumber": "4364 1345 8932 8378",
+    "cardHolderName": "SUNIE PHAM",
+    "validThru": "05/24",
+    "cvv": "123"
+  },
+  {
+    "id": 2,
+    "type": "MASTERCARD",
+    "cardNumber": "5412 7890 1234 5678",
+    "cardHolderName": "GIORGI ANDRIADZE",
+    "validThru": "11/26",
+    "cvv": "456"
+  },
+  {
+    "id": 3,
+    "type": "VISA",
+    "cardNumber": "4000 1234 5678 9012",
+    "cardHolderName": "GIORGI GIORGADZE",
+    "validThru": "01/25",
+    "cvv": "789"
+  }
+]
