@@ -1,11 +1,11 @@
-package com.example.homework18.presentation.screen.sign_up
+package com.example.homework20.presentation.screen.sign_up
 
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.example.homework18.databinding.FragmentRegisterBinding
-import com.example.homework18.presentation.common.BaseFragment
-import com.example.homework18.presentation.extension.showSnackBar
-import com.example.homework18.presentation.screen.welcome.WelcomeFragment
+import com.example.homework20.databinding.FragmentRegisterBinding
+import com.example.homework20.presentation.common.BaseFragment
+import com.example.homework20.presentation.extension.showSnackBar
+import com.example.homework20.presentation.screen.welcome.WelcomeFragment
 
 class RegisterFragment : BaseFragment<FragmentRegisterBinding>(FragmentRegisterBinding::inflate) {
 

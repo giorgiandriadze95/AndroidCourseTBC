@@ -1,8 +1,8 @@
-package com.example.homework18.presentation
+package com.example.homework20.presentation
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.example.homework18.databinding.ActivityMainBinding
+import com.example.homework20.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
 

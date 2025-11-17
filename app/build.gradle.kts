@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.homework18"
+    namespace = "com.example.homework20"
     compileSdk = 36
 
     defaultConfig {

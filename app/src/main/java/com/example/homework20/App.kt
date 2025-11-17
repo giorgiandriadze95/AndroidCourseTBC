@@ -1,7 +1,7 @@
-package com.example.homework18
+package com.example.homework20
 
 import android.app.Application
-import com.example.homework18.data.local.PreferencesDataStore
+import com.example.homework20.data.local.PreferencesDataStore
 
 class App : Application() {
 

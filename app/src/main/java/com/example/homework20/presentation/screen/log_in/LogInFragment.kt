@@ -1,11 +1,11 @@
-package com.example.homework18.presentation.screen.log_in
+package com.example.homework20.presentation.screen.log_in
 
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import com.example.homework18.databinding.FragmentLogInBinding
-import com.example.homework18.presentation.common.BaseFragment
-import com.example.homework18.presentation.extension.showSnackBar
-import com.example.homework18.presentation.screen.welcome.WelcomeFragment
+import com.example.homework20.databinding.FragmentLogInBinding
+import com.example.homework20.presentation.common.BaseFragment
+import com.example.homework20.presentation.extension.showSnackBar
+import com.example.homework20.presentation.screen.welcome.WelcomeFragment
 
 class LogInFragment : BaseFragment<FragmentLogInBinding>(FragmentLogInBinding::inflate) {
 
