@@ -1,48 +1,42 @@
 package com.example.homework20.di
 
-import com.example.homework20.data.local.AppDataStore
-import com.example.homework20.data.remote.TokenInterceptor
-import com.example.homework20.data.service.AuthApi
+import com.example.homework20.data.remote.service.ChatApiService
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import okhttp3.OkHttpClient
 import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import retrofit2.converter.moshi.MoshiConverterFactory
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    private const val BASE_URL = "https://reqres.in/api/"
+    private const val BASE_URL = "https://mocki.io/"
 
-    @Provides
     @Singleton
-    fun provideOkHttp(
-        dataStore: AppDataStore
-    ): OkHttpClient {
-        return OkHttpClient.Builder()
-            .addInterceptor(TokenInterceptor(dataStore))
+    @Provides
+    fun provideMoshi(): Moshi {
+        return Moshi.Builder()
+            .add(KotlinJsonAdapterFactory())
             .build()
     }
 
-    @Provides
     @Singleton
-    fun provideRetrofit(
-        client: OkHttpClient
-    ): Retrofit {
+    @Provides
+    fun provideRetrofit(moshi: Moshi): Retrofit {
         return Retrofit.Builder()
             .baseUrl(BASE_URL)
-            .client(client)
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(MoshiConverterFactory.create(moshi))
             .build()
     }
 
-    @Provides
     @Singleton
-    fun provideAuthApi(
-        retrofit: Retrofit
-    ): AuthApi = retrofit.create(AuthApi::class.java)
+    @Provides
+    fun provideChatApiService(retrofit: Retrofit): ChatApiService {
+        return retrofit.create(ChatApiService::class.java)
+    }
 }
