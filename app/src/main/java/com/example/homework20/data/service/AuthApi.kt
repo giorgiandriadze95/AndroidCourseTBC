@@ -8,16 +8,17 @@ interface AuthApi {
 
     @POST("login")
     suspend fun login(
-        @Body request: LoginRequest
-    ): Response<LoginResponse>
+        @Body request: LoginRequestDto
+    ): Response<LoginResponseDto>
 
     @POST("register")
     suspend fun register(
-        @Body request: RegisterRequest
-    ): Response<RegisterResponse>
+        @Body request: RegisterRequestDto
+    ): Response<RegisterResponseDto>
 
     @GET("users")
     suspend fun getUsers(
         @Query("page") page: Int = 1
-    ): Response<UsersResponse>
+    ): Response<UsersResponseDto>
+
 }

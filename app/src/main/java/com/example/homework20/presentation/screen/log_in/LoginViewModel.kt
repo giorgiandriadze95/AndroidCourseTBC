@@ -7,10 +7,13 @@ import com.example.homework20.data.repository.ApiResult
 import com.example.homework20.data.repository.AuthRepository
 import com.example.homework20.presentation.extension.isEmailValid
 import com.example.homework20.presentation.extension.isFieldEmpty
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class LoginViewModel(
+@HiltViewModel
+class LoginViewModel @Inject constructor(
     private val repository: AuthRepository,
     private val dataStore: com.example.homework20.data.local.AppDataStore
 ) : ViewModel() {

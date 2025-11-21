@@ -7,18 +7,17 @@ import androidx.fragment.app.setFragmentResult
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.example.homework20.data.repository.AuthRepositoryImpl
 import com.example.homework20.databinding.FragmentRegisterBinding
 import com.example.homework20.presentation.common.BaseFragment
 import com.example.homework20.presentation.extension.showSnackBar
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class RegisterFragment :
     BaseFragment<FragmentRegisterBinding>(FragmentRegisterBinding::inflate) {
 
-    private val viewModel: RegisterViewModel by viewModels {
-        RegisterViewModelFactory(AuthRepositoryImpl())
-    }
+    private val viewModel: RegisterViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

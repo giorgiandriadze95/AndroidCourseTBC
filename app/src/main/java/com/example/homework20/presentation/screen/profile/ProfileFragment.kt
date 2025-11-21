@@ -5,18 +5,17 @@ import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.example.homework20.data.local.AppDataStore
 import com.example.homework20.databinding.FragmentProfileBinding
 import com.example.homework20.presentation.common.BaseFragment
 import com.example.homework20.presentation.extension.showSnackBar
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class ProfileFragment :
     BaseFragment<FragmentProfileBinding>(FragmentProfileBinding::inflate) {
 
-    private val viewModel: ProfileViewModel by viewModels {
-        ProfileViewModelFactory(AppDataStore(requireContext()))
-    }
+    private val viewModel: ProfileViewModel by viewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

@@ -5,18 +5,17 @@ import android.view.View
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.homework20.data.repository.AuthRepositoryImpl
 import com.example.homework20.databinding.FragmentHomeBinding
 import com.example.homework20.presentation.common.BaseFragment
 import com.example.homework20.presentation.extension.showSnackBar
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class HomeFragment :
     BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
 
-    private val viewModel: HomeViewModel by viewModels {
-        HomeViewModelFactory(AuthRepositoryImpl())
-    }
+    private val viewModel: HomeViewModel by viewModels()
 
     private val adapter = UsersAdapter(emptyList())
 

@@ -4,10 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.homework20.data.repository.ApiResult
 import com.example.homework20.data.repository.AuthRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class HomeViewModel(
+@HiltViewModel
+class HomeViewModel @Inject constructor(
     private val repository: AuthRepository
 ) : ViewModel() {
 
@@ -27,7 +30,7 @@ class HomeViewModel(
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true)
 
-            when (val response = repository.getUsers()) {
+            when (val response = repository.getUsers(page = 1)) {
 
                 is ApiResult.Success -> {
                     _state.value = _state.value.copy(

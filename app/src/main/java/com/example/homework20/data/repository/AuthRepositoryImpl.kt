@@ -1,10 +1,15 @@
 package com.example.homework20.data.repository
 
-import com.example.homework20.data.dto.*
-import com.example.homework20.data.remote.ApiProvider
+import com.example.homework20.data.dto.LoginRequestDto
+import com.example.homework20.data.dto.LoginResponseDto
+import com.example.homework20.data.dto.RegisterRequestDto
+import com.example.homework20.data.dto.RegisterResponseDto
+import com.example.homework20.data.dto.UsersResponseDto
+import com.example.homework20.data.service.AuthApi
 
-class AuthRepositoryImpl : AuthRepository {
-    private val api = ApiProvider.authApi
+class AuthRepositoryImpl(
+    private val api: AuthApi
+) : AuthRepository {
 
     override suspend fun login(request: LoginRequestDto): ApiResult<LoginResponseDto> {
         return safeApiCall { api.login(request) }
