@@ -2,60 +2,41 @@ package com.example.homework20.presentation.screen.home
 
 import android.os.Bundle
 import android.view.View
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.paging.LoadState
+import com.example.homework20.R
 import com.example.homework20.databinding.FragmentHomeBinding
-import com.example.homework20.presentation.common.BaseFragment
-import com.example.homework20.presentation.extension.showSnackBar
+import com.example.homework20.presentation.adapters.UsersPagingAdapter
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class HomeFragment :
-    BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::inflate) {
+class HomeFragment : Fragment(R.layout.fragment_home) {
 
+    private lateinit var binding: FragmentHomeBinding
     private val viewModel: HomeViewModel by viewModels()
 
-    private val adapter = UsersAdapter(emptyList())
+    private val adapter = UsersPagingAdapter()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
-        binding.rvUsers.layoutManager = LinearLayoutManager(requireContext())
+        binding = FragmentHomeBinding.bind(view)
+
         binding.rvUsers.adapter = adapter
 
-        viewModel.onEvent(HomeEvent.LoadUsers)
-    }
-
-    override fun bind() {
         viewLifecycleOwner.lifecycleScope.launch {
-            viewModel.state.collect { state ->
-                updateUI(state)
+            viewModel.users.collectLatest { pagingData ->
+                adapter.submitData(pagingData)
             }
         }
 
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewModel.effect.collect { effect ->
-                when (effect) {
-                    is HomeSideEffect.ShowSnackbar -> {
-                        binding.root.showSnackBar(effect.message)
-                    }
-                }
-            }
-        }
-    }
+        adapter.addLoadStateListener { loadState ->
+            val isLoading = loadState.refresh is LoadState.Loading
 
-    override fun listeners() {
-
-    }
-
-    private fun updateUI(state: HomeState) = with(binding) {
-
-        progressBar.visibility =
-            if (state.isLoading) View.VISIBLE else View.GONE
-
-        if (state.users.isNotEmpty()) {
-            adapter.submitList(state.users)
+            binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
+            binding.rvUsers.visibility = if (isLoading) View.INVISIBLE else View.VISIBLE
         }
     }
 }

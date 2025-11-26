@@ -13,7 +13,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.a2810training"
+        applicationId = "com.example.homework20"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -46,6 +46,9 @@ android {
 }
 
 dependencies {
+    implementation("io.coil-kt:coil:2.7.0")
+    implementation("io.coil-kt:coil-base:2.7.0")
+    implementation("androidx.paging:paging-runtime-ktx:3.3.6")
     implementation("androidx.datastore:datastore-preferences:1.0.0")
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")

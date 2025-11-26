@@ -1,7 +1,6 @@
 package com.example.homework20.di
 
-import com.example.homework20.data.repository.AuthRepository
-import com.example.homework20.data.repository.AuthRepositoryImpl
+import com.example.homework20.data.repository.UsersRepository
 import com.example.homework20.data.service.AuthApi
 import dagger.Module
 import dagger.Provides
@@ -15,8 +14,7 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideAuthRepository(
-        api: AuthApi
-    ): AuthRepository = AuthRepositoryImpl(api)
+    fun provideUsersRepository(api: AuthApi): UsersRepository {
+        return UsersRepository(api)
+    }
 }
-
