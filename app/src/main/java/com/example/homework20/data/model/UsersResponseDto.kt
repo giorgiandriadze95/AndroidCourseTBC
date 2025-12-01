@@ -1,4 +1,4 @@
-package com.example.homework20.data.dto
+package com.example.homework20.data.model
 
 data class UsersResponseDto(
     val page: Int,

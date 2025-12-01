@@ -1,6 +1,10 @@
 package com.example.homework20.data.service
 
-import com.example.homework20.data.dto.*
+import com.example.homework20.data.model.LoginRequestDto
+import com.example.homework20.data.model.LoginResponseDto
+import com.example.homework20.data.model.RegisterRequestDto
+import com.example.homework20.data.model.RegisterResponseDto
+import com.example.homework20.data.model.UsersResponseDto
 import retrofit2.Response
 import retrofit2.http.*
 

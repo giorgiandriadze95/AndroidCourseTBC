@@ -6,7 +6,7 @@ import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
-import com.example.homework20.data.dto.UserDto
+import com.example.homework20.data.model.UserDto
 import com.example.homework20.databinding.ItemUserBinding
 
 class UsersPagingAdapter :

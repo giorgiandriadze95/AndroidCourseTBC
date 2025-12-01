@@ -2,7 +2,7 @@ package com.example.homework20.presentation.screen.sign_up
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.homework20.data.dto.RegisterRequestDto
+import com.example.homework20.data.model.RegisterRequestDto
 import com.example.homework20.data.repository.ApiResult
 import com.example.homework20.data.repository.AuthRepository
 import com.example.homework20.presentation.extension.isFieldEmpty

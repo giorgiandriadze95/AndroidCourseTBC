@@ -1,6 +1,6 @@
 package com.example.homework20.di
 
-import com.example.homework20.data.repository.UsersRepository
+import com.example.homework20.domain.repository.UsersRepository
 import com.example.homework20.data.service.AuthApi
 import dagger.Module
 import dagger.Provides

@@ -2,7 +2,7 @@ package com.example.homework20.data.paging
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.example.homework20.data.dto.UserDto
+import com.example.homework20.data.model.UserDto
 import com.example.homework20.data.service.AuthApi
 import javax.inject.Inject
 

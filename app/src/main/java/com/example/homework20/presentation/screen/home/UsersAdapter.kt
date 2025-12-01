@@ -4,7 +4,7 @@ import android.graphics.BitmapFactory
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.homework20.data.dto.UserDto
+import com.example.homework20.data.model.UserDto
 import com.example.homework20.databinding.ItemUserBinding
 import java.net.URL
 import kotlin.concurrent.thread

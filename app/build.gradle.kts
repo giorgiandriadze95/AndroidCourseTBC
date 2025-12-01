@@ -59,6 +59,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.6.2")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
     implementation("com.google.dagger:hilt-android:2.57.2")
+    implementation(libs.androidx.room.compiler.processing.testing)
     kapt("com.google.dagger:hilt-android-compiler:2.57.2")
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
