@@ -1,6 +1,6 @@
 package com.example.homework20.presentation.screen.home
 
-import com.example.homework20.data.dto.UserDto
+import com.example.homework20.data.model.UserDto
 
 data class HomeState(
     val isLoading: Boolean = false,
