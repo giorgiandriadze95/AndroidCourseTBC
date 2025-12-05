@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Homework27</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="nika_tabatadze">Nika Tabatadze</string>
+    <string name="nika_tabatadze_example_com">nika.tabatadze@example.com</string>
+    <string name="online">online</string>
+    <string name="_online">Online</string>
+    <string name="imageview_profile">imageview_profile</string>
+    <string name="you_are_online">You are online.</string>
+</resources>
