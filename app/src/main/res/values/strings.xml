@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Homework27</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="loading_resources">მონაცემების ჩატვირთვა...</string>
+    <string name="zoom_out">მასშტაბის შემცირება</string>
+    <string name="zoom_in">მასშტაბის გაზრდა</string>
+    <string name="all_locations">ყველა ლოკაცია</string>
+    <string name="locations_map">ლოკაციების რუკა</string>
+    <string name="map_preview_placeholder">Map Preview Placeholder</string>
+    <string name="location_image_description">ლოკაციის ფოტო</string>
+    <string name="description_label">აღწერა:</string>
+    <string name="id_label">ID:</string>
+    <string name="latitude_label">Latitude:</string>
+    <string name="longitude_label">Longitude:</string>
+</resources>
