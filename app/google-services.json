@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1016150833888",
+    "project_id": "exam-database-c4f3f",
+    "storage_bucket": "exam-database-c4f3f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1016150833888:android:98ea73bcb7728e7fe6ae85",
+        "android_client_info": {
+          "package_name": "com.example.homework27"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAz4YlyQM7Z45c0Bb85gW-oeehLj-BiI5k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="tutor_subjects">
+        <item>მათემატიკა</item>
+        <item>ფიზიკა</item>
+        <item>ისტორია</item>
+        <item>ინგლისური ენა</item>
+        <item>ქართული ენა</item>
+        <item>ბიოლოგია</item>
+        <item>ქიმია</item>
+        <item>გეოგრაფია</item>
+    </string-array>
+</resources>
