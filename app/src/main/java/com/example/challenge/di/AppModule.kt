@@ -1,6 +1,7 @@
 package com.example.challenge.di
 
 import com.example.challenge.data.common.HandleResponse
+import com.example.challenge.data.common.HeaderInterceptor
 import com.example.challenge.data.service.connection.ConnectionsService
 import com.example.challenge.data.service.log_in.LogInService
 import com.squareup.moshi.Moshi
@@ -8,12 +9,7 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.scopes.ViewModelScoped
 import dagger.hilt.components.SingletonComponent
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
-import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -21,30 +17,21 @@ import retrofit2.converter.moshi.MoshiConverterFactory
 import javax.inject.Singleton
 
 @Module
-@InstallIn(ViewModelScoped::class)
+@InstallIn(SingletonComponent::class)
 object AppModule {
+
+    private const val BASE_URL = "https://mocki.io/v1/"
 
     @Provides
     @Singleton
     fun provideOkHttpClient(
-        authTokenFlow: Flow<String?>, loggingInterceptor: HttpLoggingInterceptor
+        headerInterceptor: HeaderInterceptor,
+        loggingInterceptor: HttpLoggingInterceptor
     ): OkHttpClient {
-        val clientBuilder = OkHttpClient.Builder()
-
-        clientBuilder
-            .addInterceptor { chain ->
-                val authToken = runBlocking { authTokenFlow.first() }
-                val newRequest = if (!authToken.isNullOrBlank()) {
-                    chain.request().newBuilder()
-                        .addHeader("Authorization", "Bearer $authToken")
-                        .build()
-                } else {
-                    chain.request()
-                }
-                chain.proceed(newRequest)
-            }
-        clientBuilder.addInterceptor(loggingInterceptor)
-        return clientBuilder.build()
+        return OkHttpClient.Builder()
+            .addInterceptor(headerInterceptor)
+            .addInterceptor(loggingInterceptor)
+            .build()
     }
 
     @Provides
@@ -59,7 +46,7 @@ object AppModule {
     @Provides
     fun provideRetrofitClient(okHttpClient: OkHttpClient): Retrofit {
         return Retrofit.Builder()
-            .baseUrl(BuildConfig.BASE_URL)
+            .baseUrl(BASE_URL)
             .client(okHttpClient)
             .addConverterFactory(
                 MoshiConverterFactory.create(
@@ -68,7 +55,6 @@ object AppModule {
             )
             .build()
     }
-
 
     @Singleton
     @Provides

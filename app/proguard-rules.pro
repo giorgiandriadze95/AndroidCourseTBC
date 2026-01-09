@@ -19,3 +19,31 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# --- Hilt ---
+-keep class * implements dagger.hilt.EntryPoint
+-keep class * implements dagger.hilt.InstallIn
+-keep @dagger.hilt.android.HiltAndroidApp class *
+-keepclassmembers class * {
+    @dagger.hilt.android.AndroidEntryPoint *;
+}
+-keepclassmembers class * {
+    @dagger.hilt.android.lifecycle.HiltViewModel *;
+}
+-keepclassmembers class * {
+    @javax.inject.Inject *;
+}
+
+# --- Moshi ---
+-keep @com.squareup.moshi.JsonClass class * { *; }
+-keepclassmembers class * {
+    @com.squareup.moshi.Json *;
+}
+-dontwarn okio.**
+
+# --- Glide ---
+-keep public class * implements com.bumptech.glide.module.GlideModule
+-keep public class * extends com.bumptech.glide.module.AppGlideModule
+-keep public enum com.bumptech.glide.load.ImageHeaderParser$ImageType {
+  *;
+}
