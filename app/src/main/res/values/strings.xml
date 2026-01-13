@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Homework27</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="take_photo">სურათის გადაღება</string>
+    <string name="choose_from_gallery">სურათის არჩევა გალერეიდან</string>
+    <string name="cancel">გაუქმება</string>
+    <string name="image_is_not_chosen">სურათი არჩეული არ არის</string>
+    <string name="add_an_image">სურათის დამატება</string>
+    <string name="upload">ატვირთვა</string>
+    <string name="upload_is_pending">მიმდინარეობს ატვირთვა...</string>
+    <string name="image_placeholder">Image placeholder</string>
+    <string name="back_button">Back button</string>
+</resources>

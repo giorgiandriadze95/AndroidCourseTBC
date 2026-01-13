@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1009648468430",
+    "project_id": "homework32-b926c",
+    "storage_bucket": "homework32-b926c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1009648468430:android:74beefc5795668ce47eb9f",
+        "android_client_info": {
+          "package_name": "com.example.homework27"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBSLc1RDk-t3Su0SvsM-c2ACXPo1_Os9TE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
