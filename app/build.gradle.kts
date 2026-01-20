@@ -60,6 +60,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
+    implementation(libs.androidx.hilt.navigation.compose) // This line is added
     ksp(libs.room.compiler)
     implementation(libs.coil.compose)
     implementation(libs.navigation.compose)
