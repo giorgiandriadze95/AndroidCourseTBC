@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TBC Visitor"
+rootProject.name = "Homework 34"
 include(":app")
  

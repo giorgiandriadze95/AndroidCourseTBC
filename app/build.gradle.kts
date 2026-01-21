@@ -8,11 +8,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.tbcvisitor"
+    namespace = "com.example.homework34"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.tbcvisitor"
+        applicationId = "com.example.homework34"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
